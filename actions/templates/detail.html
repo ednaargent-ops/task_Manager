@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+
+{% block title %}
+Task Details
+{% endblock %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+    <div class="col-12 col-md-8">
+
+        <a href="/" class="text-decoration-none">
+            <i class="bi bi-arrow-left"></i>
+            Back to Tasks
+        </a>
+
+        <div class="card border-0 shadow-sm rounded-4 mt-3">
+            <div class="card-body p-4 p-md-5">
+
+                <div class="d-flex flex-column flex-sm-row justify-content-between gap-3">
+                    <div>
+                        <p class="text-muted mb-1">
+                            Task Details
+                        </p>
+
+                        <h3 class="fw-bold">
+                            {{ task.title }}
+                        </h3>
+                    </div>
+
+                    <div>
+                        <span class="badge bg-warning text-dark fs-6">
+                            {{ task.status }}
+                        </span>
+                    </div>
+                </div>
+
+                <hr class="my-4">
+
+                <div class="mb-4">
+                    <h5>Description</h5>
+
+                    <p class="text-muted">
+                        {{ task.description }}
+                    </p>
+                </div>
+
+                <div class="row g-3">
+
+                    <div class="col-12 col-sm-6">
+                        <div class="bg-light rounded-3 p-3">
+                            <small class="text-muted">Due Date</small>
+
+                            <p class="fw-bold mb-0">
+                                <i class="bi bi-calendar-event"></i>
+                                {{ task.duedate}}
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-sm-6">
+                        <div class="bg-light rounded-3 p-3">
+                            <small class="text-muted">Priority</small>
+
+                            <p class="fw-bold priority-high mb-0">
+                                <i class="bi bi-flag-fill"></i>
+                                
+                                {{ task.priority }}
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="d-flex flex-column flex-sm-row gap-2 mt-4">
+
+                    <a href="" class="btn btn-primary">
+                        <i class="bi bi-pencil-square"></i>
+                        Edit Task
+                    </a>
+
+                    <button class="btn btn-outline-danger">
+                        <i class="bi bi-trash"></i>
+                        Delete Task
+                    </button>
+
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}
